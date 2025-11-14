@@ -1,14 +1,12 @@
 import { createDrawerNavigator } from '@react-navigation/drawer'
-import { TabScreen1} from '../screens/TabScreen1'
-import { TabScreen2} from '../screens/TabScreen2'
-import {BottomTabNavigation} from "./TabNavigation"
-import {StackNavigation} from "./StackNavigation"
+import { ListaTemas} from '../screens/ListaTemas'
+import { DetalhesTemas } from '../screens/DetalhesTemas'
+
 
 
 export type RootTabParamList = {
-  Tela_1: undefined;
-  Tela_2: { produtos: { id: number; nome: string; preco: number }[] };
-  Profile:undefined
+  Temas: undefined;
+  Detalhes: { produtos: { id: number; nome: string; preco: number }[] };
 };
 
 
@@ -16,10 +14,17 @@ const Drawer = createDrawerNavigator<RootTabParamList>();
 
 export function DrawerNavigation(){
     return (
-        <Drawer.Navigator screenOptions={{title:""}}>
-            <Drawer.Screen name="Tela_1" component={BottomTabNavigation} options={{ drawerLabel:"inicio"}}/>
-            <Drawer.Screen name='Tela_2' component={TabScreen2} options={{drawerLabel:"Tela 2"}}/>
-            <Drawer.Screen name='Profile' component={StackNavigation} options={{drawerLabel:"Profile"}}/>
+        <Drawer.Navigator  screenOptions={{
+            headerStyle: {backgroundColor:"#3CB371"},
+            headerTintColor:"#FFFFFF",
+            drawerStyle: {
+                backgroundColor: "#2E8B57"
+            },
+            drawerActiveTintColor: "#FFFFFF",
+            drawerInactiveTintColor: "#FFFFFF",
+            title:"Lista de Temas"}}>
+            <Drawer.Screen name="Temas" component={ListaTemas} options={{ drawerLabel:"Lista de Temas"}}/>
+            <Drawer.Screen name='Detalhes' component={DetalhesTemas} options={{drawerLabel:"Tema Selecionado"}}/>
         </Drawer.Navigator>
     )
 }
